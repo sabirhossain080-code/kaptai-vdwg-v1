@@ -1,0 +1,153 @@
+{
+  "schema_version": "vdwg_basin_config_v1.0",
+  "basin_id": "kaptai_lake_bgd",
+  "basin_name": "Kaptai Lake (Karnaphuli Hydroelectric Reservoir)",
+  "country": "Bangladesh",
+  "operator_authority": "Bangladesh Power Development Board (BPDB)",
+  "timezone": "Asia/Dhaka",
+  "geometry": {
+    "primary_gauge_name": "Kaptai Dam Staff Gauge (Wing 1)",
+    "primary_gauge_lat": 22.495,
+    "primary_gauge_lon": 92.226,
+    "downstream_arm": {
+      "label": "Wing 1 (Dam / West-South)",
+      "swot_pld_id": "4510009103",
+      "gee_area_km2": 161.48
+    },
+    "upstream_arm": {
+      "label": "Wing 2 (Kasalong / East-North)",
+      "swot_pld_id": "4510007803",
+      "gee_area_km2": 170.55
+    },
+    "constriction_reach": {
+      "label": "Subalong Narrows",
+      "swot_pld_id": "4510008023",
+      "length_km": 4.5,
+      "min_width_m": 176.0,
+      "distance_from_dam_km_range": [
+        25.3,
+        29.8
+      ]
+    },
+    "corridor_km_range": [
+      10.0,
+      55.0
+    ],
+    "profile_display_max_km": 50.0,
+    "catchment_area_km2": 11369.94,
+    "catchment_rainfall_points": [
+      {
+        "name": "Kasalong_North",
+        "lat": 23.1,
+        "lon": 92.22,
+        "role": "upstream"
+      },
+      {
+        "name": "Maini_Northeast",
+        "lat": 23.02,
+        "lon": 92.34,
+        "role": "upstream"
+      },
+      {
+        "name": "Chengi_Northwest",
+        "lat": 22.92,
+        "lon": 92.08,
+        "role": "upstream"
+      },
+      {
+        "name": "Karnaphuli_East",
+        "lat": 22.74,
+        "lon": 92.35,
+        "role": "upstream"
+      },
+      {
+        "name": "Kaptai_Dam",
+        "lat": 22.495,
+        "lon": 92.226,
+        "role": "dam"
+      }
+    ]
+  },
+  "datum_and_units": {
+    "native_stage_unit": "ft",
+    "datum_name": "PWD",
+    "datum_tie_verified": false,
+    "operating_stage_min_native": 78.37,
+    "operating_stage_max_native": 118.0,
+    "internal_satellite_datum": "m EGM2008",
+    "datum_safety_notice": "Relative upstream Wing 2 head excess in native ft PWD above normal flat-lake baseline; NO absolute PWD-EGM2008 geodetic tie is claimed."
+  },
+  "hydraulic_regime": {
+    "low_stage_threshold_native": 93.5,
+    "low_stage_sigmoid_center_native": 91.5,
+    "low_stage_sigmoid_width_native": 2.5,
+    "rolling_window_days_default": 30,
+    "rolling_window_days_alt": 15,
+    "api_decay_30d": 0.9,
+    "api_decay_15d": 0.85
+  },
+  "advisory_thresholds": {
+    "watch_head_excess_native": 1.0,
+    "advisory_head_excess_native": 2.0,
+    "watch_constriction_grad_cm_km": 6.0,
+    "advisory_constriction_grad_cm_km": 12.0
+  },
+  "satellite_assimilation": {
+    "swot_product": "SWOT_L2_HR_Raster_100m_D0",
+    "swot_crids_audited": [
+      "PGD0_01",
+      "PID0_01"
+    ],
+    "icesat2_product": "ATL13.007",
+    "icesat2_doi": "10.5067/ATLAS/ATL13.007",
+    "r_swot_sd_m": 0.07,
+    "r_atl13_base_sd_m": 0.11,
+    "r_s1s2_proxy_enabled_by_default": false,
+    "r_s1s2_proxy_note": "Disabled by default for head assimilation; optical/SAR area inversion exhibits ~0.9-1.4 m SD vs. 0.07 m SWOT. S1/S2 is retained strictly for stage-area hypsometry and storage accounting."
+  },
+  "hypsometry_upstream_arm": {
+    "optical_sensor": "Sentinel-2 MNDWI",
+    "optical_slope_km2_per_m": 8.7463,
+    "optical_intercept_km2": -119.4627,
+    "optical_r2": 0.8801,
+    "sar_sensor": "Sentinel-1 VV (-16 dB)",
+    "sar_slope_km2_per_m": 7.6795,
+    "sar_intercept_km2": -101.106,
+    "sar_r2": 0.8615,
+    "valid_area_min_km2": 70.0,
+    "valid_area_max_km2": 170.55,
+    "hypsometry_stage_min_m": 23.8,
+    "hypsometry_stage_max_m": 33.5
+  },
+  "advisory_disclaimer": "ADVISORY DECISION SUPPORT ONLY — Not a replacement for physical upstream telemetry or a bathymetry-calibrated hydrodynamic flood model.",
+  "training_applicability": {
+    "ens_log_api_ranges": {
+      "30d": {
+        "low_stage": {
+          "min": 0.85366,
+          "max": 4.980289
+        },
+        "high_stage": {
+          "min": 0.21088,
+          "max": 5.713378
+        }
+      },
+      "15d": {
+        "low_stage": {
+          "min": 0.232804,
+          "max": 4.601821
+        },
+        "high_stage": {
+          "min": 0.052434,
+          "max": 5.324003
+        }
+      }
+    },
+    "low_water_testing_error": {
+      "source_model": "M3b_CatchmentEns_30d_Kalman",
+      "source_cv": "LOYO",
+      "rmse_ft": 0.767392,
+      "n_dates": 22
+    }
+  }
+}

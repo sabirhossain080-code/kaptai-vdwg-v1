@@ -1,0 +1,24 @@
+# Restricted institutional utility files (NEVER commit)
+BPDB*
+*BPDB*
+*bpdb*
+private_bpdb_*
+data/raw/*.xlsx
+*.xlsx
+
+# Manuscripts & local references (kept out of software repository)
+drafts/
+refs/
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+.env
+
+# Local browser test screenshot output
+paper_app.png

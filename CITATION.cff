@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "kaptai-vdwg: Advisory Virtual Dual-Wing Gauge and Slope Decision-Support System"
+message: "If you use this software or its declarative basin configuration framework, please cite it using the metadata below."
+type: software
+version: "1.0.2"
+date-released: "2026-12-30"
+license: MIT
+doi: "10.5281/zenodo.25791866"
+repository-code: "https://github.com/sabirhossain080-code/kaptai-vdwg-v1"
+url: "https://github.com/sabirhossain080-code/kaptai-vdwg-v1"
+authors:
+  - family-names: Hossain
+    given-names: Md. Sabir
+    email: sabirhossain080@gmail.com
+    affiliation: "Department of Civil Engineering, Rajshahi University of Engineering & Technology (RUET), Rajshahi-6204, Bangladesh"
+keywords:
+  - virtual gauge
+  - SWOT
+  - ICESat-2 ATL13
+  - reservoir decision-support system
+  - Kalman assimilation
+  - conformal prediction
+  - water-surface slope
+  - Kaptai Lake
+abstract: >-
+  Open-source, config-driven, advisory-only Virtual Dual-Wing Gauge and Slope
+  Decision-Support System (kaptai-vdwg) for single-gauge constricted mountainous
+  reservoirs. Combines a causal 15- or 30-day rolling window of dam-site stage
+  and watershed-scale rainfall with episodic SWOT Version D and NASA ICESat-2
+  ATL13 v007 Kalman assimilation, heteroscedastic conformal uncertainty bands,
+  dynamic constriction/corridor slope prediction, and dual-wing hypsometric
+  storage accounting.

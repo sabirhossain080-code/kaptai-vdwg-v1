@@ -1,0 +1,38 @@
+name: Verify & Privacy Audit
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Syntax check all Python modules
+        run: |
+          python -m py_compile app/*.py scripts/*.py
+
+      - name: Run config, engine, Python-HTML & table-CSV parity, Streamlit AppTest, and privacy audit
+        run: |
+          node --version
+          python scripts/04_verify_and_privacy_audit.py
+
+      - name: Reproduce public Tables 7-9 (latency & persistence audit)
+        run: |
+          python scripts/06_latency_and_persistence_audit.py

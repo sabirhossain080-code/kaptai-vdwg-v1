@@ -1,0 +1,87 @@
+{
+  "schema_version": "vdwg_basin_config_v1.0",
+  "basin_id": "template_constricted_reservoir",
+  "basin_name": "Template Dual-Basin Constricted Reservoir (Replace With Target Reservoir)",
+  "country": "Country Name",
+  "operator_authority": "Reservoir Authority / Utility Name",
+  "timezone": "UTC",
+  "geometry": {
+    "primary_gauge_name": "Dam-Site Staff / Telemetry Gauge (Downstream Arm)",
+    "primary_gauge_lat": 0.0,
+    "primary_gauge_lon": 0.0,
+    "downstream_arm": {
+      "label": "Downstream Dam-Adjacent Arm",
+      "swot_pld_id": "REPLACE_PLD_ID_DOWNSTREAM",
+      "gee_area_km2": 120.0
+    },
+    "upstream_arm": {
+      "label": "Upstream Inflow Arm",
+      "swot_pld_id": "REPLACE_PLD_ID_UPSTREAM",
+      "gee_area_km2": 150.0
+    },
+    "constriction_reach": {
+      "label": "Central Hydraulic Narrows / Gorge",
+      "swot_pld_id": "REPLACE_PLD_ID_NARROWS",
+      "length_km": 5.0,
+      "min_width_m": 200.0,
+      "distance_from_dam_km_range": [20.0, 25.0]
+    },
+    "corridor_km_range": [5.0, 50.0],
+    "profile_display_max_km": 50.0,
+    "catchment_area_km2": 8500.0,
+    "catchment_rainfall_points": [
+      {"name": "Upstream_Tributary_North", "lat": 0.40, "lon": 0.10, "role": "upstream"},
+      {"name": "Upstream_Tributary_East", "lat": 0.25, "lon": 0.30, "role": "upstream"},
+      {"name": "Dam_Outlet", "lat": 0.0, "lon": 0.0, "role": "dam"}
+    ]
+  },
+  "datum_and_units": {
+    "native_stage_unit": "m",
+    "datum_name": "Local_MSL_or_Staff_Datum",
+    "datum_tie_verified": false,
+    "operating_stage_min_native": 100.0,
+    "operating_stage_max_native": 120.0,
+    "internal_satellite_datum": "m EGM2008",
+    "datum_safety_notice": "Relative upstream head excess in native gauge units above normal high-water baseline; set datum_tie_verified=true ONLY after a GNSS-leveled datum survey."
+  },
+  "hydraulic_regime": {
+    "low_stage_threshold_native": 108.0,
+    "low_stage_sigmoid_center_native": 107.0,
+    "low_stage_sigmoid_width_native": 1.5,
+    "rolling_window_days_default": 30,
+    "rolling_window_days_alt": 15,
+    "api_decay_30d": 0.90,
+    "api_decay_15d": 0.85
+  },
+  "advisory_thresholds": {
+    "watch_head_excess_native": 0.30,
+    "advisory_head_excess_native": 0.60,
+    "watch_constriction_grad_cm_km": 6.0,
+    "advisory_constriction_grad_cm_km": 12.0
+  },
+  "satellite_assimilation": {
+    "swot_product": "SWOT_L2_HR_Raster_100m_D0",
+    "swot_crids_audited": ["PGD0_01", "PID0_01"],
+    "icesat2_product": "ATL13.007",
+    "icesat2_doi": "10.5067/ATLAS/ATL13.007",
+    "r_swot_sd_m": 0.07,
+    "r_atl13_base_sd_m": 0.11,
+    "r_s1s2_proxy_enabled_by_default": false,
+    "r_s1s2_proxy_note": "Set true ONLY if training-fold S1/S2 inversion RMSE < 0.30 m; otherwise restrict S1/S2 to hypsometric storage accounting."
+  },
+  "hypsometry_upstream_arm": {
+    "optical_sensor": "Sentinel-2 MNDWI",
+    "optical_slope_km2_per_m": 6.50,
+    "optical_intercept_km2": -580.0,
+    "optical_r2": 0.85,
+    "sar_sensor": "Sentinel-1 VV (-16 dB)",
+    "sar_slope_km2_per_m": 6.00,
+    "sar_intercept_km2": -530.0,
+    "sar_r2": 0.82,
+    "valid_area_min_km2": 50.0,
+    "valid_area_max_km2": 150.0,
+    "hypsometry_stage_min_m": 100.0,
+    "hypsometry_stage_max_m": 120.0
+  },
+  "advisory_disclaimer": "ADVISORY DECISION SUPPORT ONLY — Not a replacement for physical upstream telemetry or a bathymetry-calibrated hydrodynamic flood model."
+}
