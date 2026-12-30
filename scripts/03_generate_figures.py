@@ -174,10 +174,10 @@ def fig2_timeseries_uq() -> None:
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12.0, 7.2), gridspec_kw={"height_ratios": [1.5, 1.0]}, constrained_layout=True)
 
     # Panel A: Full 2020-2026 LOYO time series (excess ft PWD)
-    ax1.fill_between(m3["date"], m3["lo95_exc_ft"], m3["hi95_exc_ft"], color=OI["sky"], alpha=0.22, label="M3 95% Conformal PI")
-    ax1.fill_between(m3["date"], m3["lo90_exc_ft"], m3["hi90_exc_ft"], color=OI["blue"], alpha=0.25, label="M3 90% Conformal PI")
-    ax1.plot(m2["date"], m2["pred_exc_ft"], "--", color=OI["gray"], linewidth=1.1, alpha=0.85, label="M2 Prior (30d Catchment Rain + Dam Gauge)")
-    ax1.plot(m3["date"], m3["pred_exc_ft"], "-", color=OI["blue"], linewidth=1.8, label="M3 Posterior (+ Episodic Satellite Kalman)")
+    ax1.fill_between(m3["date"], m3["lo95_exc_ft"], m3["hi95_exc_ft"], color=OI["sky"], alpha=0.22, label="M3b 95% Conformal PI")
+    ax1.fill_between(m3["date"], m3["lo90_exc_ft"], m3["hi90_exc_ft"], color=OI["blue"], alpha=0.25, label="M3b 90% Conformal PI")
+    ax1.plot(m2["date"], m2["pred_exc_ft"], "--", color=OI["gray"], linewidth=1.1, alpha=0.85, label="M2d Prior (30d Catchment Rain + Dam Gauge)")
+    ax1.plot(m3["date"], m3["pred_exc_ft"], "-", color=OI["blue"], linewidth=1.8, label="M3b Posterior (+ Episodic Satellite Kalman)")
 
     sw = m3[m3["sensor"] == "SWOT_Raster"]
     at = m3[m3["sensor"] == "ATL13_v007"]
