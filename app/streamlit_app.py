@@ -53,6 +53,12 @@ st.set_page_config(
     page_icon="🌊",
     layout="wide",
 )
+st.markdown(
+    "<style>[data-testid='stMetricValue'], [data-testid='stMetricValue'] * "
+    "{font-size: 1.25rem; white-space: normal; overflow: visible; "
+    "text-overflow: clip;}</style>",
+    unsafe_allow_html=True,
+)
 
 
 @st.cache_resource
